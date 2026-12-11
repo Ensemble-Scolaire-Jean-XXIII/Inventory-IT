@@ -21,6 +21,7 @@ export const authenticate = (
     const decoded = jwt.verify(
       token,
       process.env.JWT_SECRET as string,
+      { algorithms: ["HS256"] },
     ) as AuthPayload;
     (req as any).user = decoded;
     next();
